@@ -1,37 +1,54 @@
 # Home Credit Default Risk Prediction
 
-Predicts the probability that a loan applicant will default, using the
-Home Credit dataset. Built as an end-to-end data science project:
-data analysis, model training, and a live web app.
-
-## Business Problem
-Lenders lose money when borrowers default. This project predicts default
-risk before a loan is approved, helping the business make safer decisions.
+This project predicts whether a bank customer will subscribe to a term deposit using machine learning models. The project compares multiple classification algorithms and evaluates their performance on the UCI Bank Marketing dataset.
 
 ## Dataset
-Home Credit `application_train.csv` — 307,511 applicants, 122 columns.
-Default rate is 8% (imbalanced).
-Dataset Link: (https://www.kaggle.com/competitions/home-credit-default-risk/data?select=application_train.csv)
+- **Dataset:** UCI Bank Marketing Dataset (`bank-additional-full.csv`)
+- **Source:** UCI Machine Learning Repository
+- **Records:** 41,188 (41,176 after removing duplicates)
+Dataset Link: (https://archive.ics.uci.edu/dataset/222/bank+marketing)
 
-## Approach
-- Cleaned data: dropped columns >50% empty, converted DAYS_BIRTH to age.
-- Baseline: Logistic Regression — AUC 0.7455
-- Main model: LightGBM (handles imbalance via scale_pos_weight) — AUC 0.7568
-- Top features: EXT_SOURCE_3, EXT_SOURCE_2, AMT_CREDIT
+## Project objective
+- Analyze the Bank Marketing dataset.
+- Build machine learning models to predict term deposit subscriptions.
+- Compare multiple classification algorithms.
+- Evaluate model performance using various metrics.
+- Provide insights for improving marketing strategies.
 
-## Project Structure
-- `streamlit_app.py` — web app for live predictions
-- `requirements.txt` — Python libraries
-- `model.pkl`, `columns.pkl`, `cat_maps.pkl` — trained model files
-- `notebooks/` — EDA and model training
+  ## Approach
+The project followed a complete machine learning workflow:
 
-## Live App
-Streamlit link — (https://home-credit-default-risk-prediction-dycgn3eghwv3q9nykkceqv.streamlit.app/)
+1. Data collection and audit
+2. Data cleaning and duplicate removal
+3. Data preprocessing
+   - Missing value handling
+   - Feature scaling
+   - One-hot encoding
+   - Leakage prevention (excluding call duration)
+4. Chronological train-validation-test split
+5. Model training
+6. Model evaluation
+7. Feature importance analysis
+8. Business interpretation of results
+
+## Key Findings
+- Random Forest achieved the best overall validation performance among the tested models.
+- The dataset was highly imbalanced, making accuracy alone an unreliable evaluation metric.
+- Average Precision and ROC-AUC indicated that the predictive performance remained close to the baseline.
+- Lowering the classification threshold significantly increased recall but also produced many false positives.
+- Feature importance analysis showed that variables such as **month**, **consumer confidence index**, **education**, and **previous campaign outcome** had the greatest influence on predictions.
+- The model demonstrated limited practical value for real-world marketing campaigns, highlighting the need for additional data and further model improvement.
+
+  ## Results
+- Best performing model: **Random Forest**
+- Compared four classification models.
+- Evaluated using validation and independent test datasets.
+- Generated confusion matrix and feature importance analysis.
+- Produced business insights for customer targeting.
+
 
 ## Demo Video
-[https://drive.google.com/file/d/19iy3UKAZNq3EmK0O5NeGjhMD_2bXIQrQ/view?usp=drive_link]
 
 
-## How to Run
-1. Install: `pip install -r requirements.txt`
-2. Run: `streamlit run streamlit_app.py`
+
+
