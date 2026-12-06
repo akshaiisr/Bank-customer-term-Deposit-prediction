@@ -1,4 +1,4 @@
-# Home Credit Default Risk Prediction
+# Predicting Customer Term-Deposit Subscription Using Machine Learning
 
 This project predicts whether a bank customer will subscribe to a term deposit using machine learning models. The project compares multiple classification algorithms and evaluates their performance on the UCI Bank Marketing dataset.
 
