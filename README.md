@@ -47,7 +47,7 @@ The project followed a complete machine learning workflow:
 - Produced business insights for customer targeting.
 
 
-## Demo Video
+
 
 
 
